@@ -7,28 +7,24 @@
   ];
   
   custom = {
-    cli.enable = true;
-    gui = {
+    gaming = {
       enable = true;
-      gaming = {
+      emulators = {
         enable = true;
-        emulators = {
-          enable = true;
-          pc = true;
-          fifthGeneration = true;
-          sixthGeneration = true;
+        pc = true;
+        fifthGeneration = true;
+        sixthGeneration = true;
 
-          retroarchExtraConfig = {
-            netplay_nickname = "ASHGOLDOFFICIAL";
-            video_driver = "vulkan";
-            video_refresh_rate = "144.000000";
-          };
+        retroarchExtraConfig = {
+          netplay_nickname = "ASHGOLDOFFICIAL";
+          video_driver = "vulkan";
+          video_refresh_rate = "144.000000";
         };
       };
-      graphics.enable = true;
-      media.enable = true;
-      programming.enable = true;
     };
+    graphics.enable = true;
+    media.enable = true;
+    programming.enable = true;
     hardware.nvidia.enable = true;
     iwd.enable = true;
     server.media.enable = false;
@@ -103,14 +99,9 @@
       ];
     };
   };
+
   virtualisation = {
     libvirtd.enable = true;
-    podman = {
-      enable = true;
-      defaultNetwork.settings.dns_enabled = true;
-      dockerSocket.enable = true;
-      dockerCompat = true;
-    };
     spiceUSBRedirection.enable = true;
   };
 }

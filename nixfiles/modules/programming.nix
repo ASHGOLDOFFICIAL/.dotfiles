@@ -3,9 +3,9 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.programming;
+  cfg = config.custom.programming;
 in {
-  options.custom.gui.programming.enable = lib.mkEnableOption "default programming";
+  options.custom.programming.enable = lib.mkEnableOption "default programming";
   
   config = lib.mkIf cfg.enable {
     environment = {
@@ -18,6 +18,7 @@ in {
         jetbrains.idea
         jetbrains.pycharm
         tiled
+        python3
       ]);
     };
 
@@ -27,6 +28,7 @@ in {
     ];
 
     programs = {
+      git.enable = lib.mkDefault true;
       vscode = {
         enable = true;
         extensions = with pkgs.vscode-extensions; [
@@ -46,6 +48,15 @@ in {
       wireshark = {
         enable = true;
         package = pkgs.wireshark;
+      };
+    };
+
+    virtualisation = {
+      podman = {
+        enable = true;
+        defaultNetwork.settings.dns_enabled = true;
+        dockerSocket.enable = true;
+        dockerCompat = true;
       };
     };
   };

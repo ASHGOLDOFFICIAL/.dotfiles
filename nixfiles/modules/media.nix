@@ -3,9 +3,9 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.media;
+  cfg = config.custom.media;
 in {
-  options.custom.gui.media.enable = lib.mkEnableOption "default media apps";
+  options.custom.media.enable = lib.mkEnableOption "default media apps";
   
   config = lib.mkIf cfg.enable {
     environment = {

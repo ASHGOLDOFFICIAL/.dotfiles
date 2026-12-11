@@ -1,9 +1,9 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.gaming;
+  cfg = config.custom.gaming;
 in {
-  options.custom.gui.gaming.enable = lib.mkEnableOption "gaming specific options";
+  options.custom.gaming.enable = lib.mkEnableOption "gaming specific options";
 
   imports = [
     ./emulators.nix

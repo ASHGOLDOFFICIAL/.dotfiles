@@ -3,9 +3,9 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.graphics;
+  cfg = config.custom.graphics;
 in {
-  options.custom.gui.graphics.enable = lib.mkEnableOption "default graphics apps and settings";
+  options.custom.graphics.enable = lib.mkEnableOption "default graphics apps and settings";
 
   config = lib.mkIf cfg.enable {
     environment = {

@@ -1,9 +1,9 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.firefox;
+  cfg = config.custom.firefox;
 in {
-  options.custom.gui.firefox = {
+  options.custom.firefox = {
     enable = lib.mkEnableOption "Firefox web browser";
   };
 

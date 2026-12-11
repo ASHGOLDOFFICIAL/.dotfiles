@@ -3,9 +3,9 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.desktop.plasma;
+  cfg = config.custom.desktop.plasma;
 in {
-  options.custom.gui.desktop.plasma.enable = lib.mkEnableOption "KDE Plasma desktop environment";
+  options.custom.desktop.plasma.enable = lib.mkEnableOption "KDE Plasma desktop environment";
 
   config = lib.mkIf cfg.enable {
     programs = {

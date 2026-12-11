@@ -3,9 +3,9 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.desktop.gnome;
+  cfg = config.custom.desktop.gnome;
 in {
-  options.custom.gui.desktop.gnome.enable = lib.mkEnableOption "GNOME desktop environment";
+  options.custom.desktop.gnome.enable = lib.mkEnableOption "GNOME desktop environment";
   
   config = lib.mkIf cfg.enable {
     environment = {

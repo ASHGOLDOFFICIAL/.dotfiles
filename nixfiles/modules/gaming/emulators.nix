@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.gaming.emulators;
+  cfg = config.custom.gaming.emulators;
   retroarchJoypadAutoconfig =
     pkgs.retroarch-joypad-autoconfig.overrideAttrs (old: {
       postInstall = (old.postInstall or "") + ''
@@ -13,7 +13,7 @@ let
     cp -r ${./remaps}/. "$out/"
   '';
 in {
-  options.custom.gui.gaming.emulators = {
+  options.custom.gaming.emulators = {
     enable = lib.mkEnableOption "emulators";
     
     pc = lib.mkEnableOption "retro PC emulators";

@@ -3,9 +3,9 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.custom.gui.desktop.hyprland;
+  cfg = config.custom.desktop.hyprland;
 in {
-  options.custom.gui.desktop.hyprland.enable = lib.mkEnableOption "Hyprland";
+  options.custom.desktop.hyprland.enable = lib.mkEnableOption "Hyprland";
   
   config = lib.mkIf cfg.enable {
     environment = {
