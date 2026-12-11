@@ -20,6 +20,7 @@ in {
       systemPackages = (with pkgs; [
         blanket
         dconf-editor
+        gitte
         gjs # https://github.com/NixOS/nixpkgs/issues/547995
         gnome-firmware
         gnome-kra-ora-thumbnailer
@@ -28,23 +29,6 @@ in {
         papers
         rufin
       ]) ++
-
-      (with pkgs.gnomeExtensions; [
-        alphabetical-app-grid
-        auto-accent-colour
-        bluetooth-battery-meter
-        blur-my-shell
-        caffeine
-        copyous
-        gnome-bedtime
-        light-style
-        net-speed-simplified
-        pip-on-top
-        random-wallpaper
-        tiling-shell
-        wack-sonoma-lockscreen
-      ]) ++
-
       (lib.optional config.programs.steam.enable pkgs.adwsteamgtk);
     };
 

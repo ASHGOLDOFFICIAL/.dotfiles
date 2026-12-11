@@ -2,6 +2,14 @@
 
 let
   cfg = config.custom.gnome.extensions;
+  extensions = with pkgs.gnomeExtensions; [
+    alphabetical-app-grid
+    auto-accent-colour
+    bluetooth-battery-meter
+    caffeine
+    gsconnect
+    in-picture
+  ];
 in {
   imports = [
     ./blur-my-shell.nix
@@ -14,26 +22,14 @@ in {
     custom.gnome.extensions.blur-my-shell.enable = lib.mkDefault true;
     custom.gnome.extensions.tiling-shell.enable = lib.mkDefault true;
 
+    home.packages = extensions;
+
     dconf.settings = let
       inherit (lib.gvariant) mkInt32;
     in {
       "org/gnome/shell" = {
         disable-user-extensions = false;
-        enabled-extensions = map (x: x.extensionUuid)
-          (with pkgs.gnomeExtensions; [
-            alphabetical-app-grid
-            auto-accent-colour
-            bluetooth-battery-meter
-            caffeine
-            copyous
-            gnome-bedtime
-            gsconnect
-            light-style
-            net-speed-simplified
-            pip-on-top
-            random-wallpaper
-            wack-sonoma-lockscreen
-          ]);
+        enabled-extensions = map (x: x.extensionUuid) extensions;
       };
 
       "org/gnome/shell/extensions/alphabetical-app-grid" = {
@@ -41,6 +37,11 @@ in {
       };
       "org/gnome/shell/extensions/bedtime-mode" = {
         ondemand-button-location = "menu";
+      };
+      "org/gnome/shell/extensions/in-picture" = {
+        stick = true;
+        hide = true;
+        corner = 1;
       };
       "org/gnome/shell/extensions/lennart-k/rounded_corners" = {
         corner-radius = mkInt32 16;
@@ -52,9 +53,6 @@ in {
         systemcolr = true;
         togglebool = false;
         wpos = 1;
-      };
-      "org/gnome/shell/extensions/pip-on-top" = {
-        stick = true;
       };
       "org/gnome/shell/extensions/space-iflow-randomwallpaper" = {
         auto-fetch = true;

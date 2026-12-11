@@ -2,6 +2,16 @@
 
 let
   cfg = config.custom.gui.gaming.emulators;
+  retroarchJoypadAutoconfig =
+    pkgs.retroarch-joypad-autoconfig.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        cp -f ${./autoconfig/udev}/*.cfg "$out/share/libretro/autoconfig/udev/"
+      '';
+    });
+  retroarchRemaps = pkgs.runCommand "retroarch-remaps" {} ''
+    mkdir -p "$out"
+    cp -r ${./remaps}/. "$out/"
+  '';
 in {
   options.custom.gui.gaming.emulators = {
     enable = lib.mkEnableOption "emulators";
@@ -24,8 +34,9 @@ in {
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; ([
-      (skyscraper.override { enableXdg = true; })
+      skyscraper
       mame
+      mame-tools
 
       (wrapRetroArch {
         cores = with libretro; [
@@ -75,8 +86,9 @@ in {
         settings = {
           # Directories
           assets_directory = "${pkgs.retroarch-assets}/share/retroarch/assets";
-          joypad_autoconfig_dir = "${pkgs.retroarch-joypad-autoconfig}/share/libretro/autoconfig";
+          joypad_autoconfig_dir = "${retroarchJoypadAutoconfig}/share/libretro/autoconfig";
           libretro_info_path = "${pkgs.libretro-core-info}/share/retroarch/cores";
+          input_remapping_directory = "${retroarchRemaps}";
 
           # General
           content_runtime_log_aggregate = "true";
@@ -85,10 +97,16 @@ in {
           quit_on_close_content = "2"; # CLI
           video_fullscreen = "true";
 
+          # Input
+          input_joypad_driver = "udev";
+          input_autodetect_enable = "true";
+          input_remap_binds_enable = "true";
+          auto_remaps_enable = "true";
+
           # Menu & Theme
           menu_driver = "ozone";
           menu_shader_pipeline = "2";
-          menu_swap_ok_cancel_buttons = "true"; # Non-Japanese
+          menu_swap_ok_cancel_buttons = "false"; # Japanese
           ozone_menu_color_theme = "12";
           xmb_menu_color_theme = "1";
 

@@ -7,6 +7,7 @@ in {
   options.custom.gnome.extensions.blur-my-shell.enable = lib.mkEnableOption "Blur My Shell extension";
 
   config = lib.mkIf cfg.enable {
+    home.packages = with pkgs.gnomeExtensions; [ blur-my-shell ];
     dconf.settings = {
       "org/gnome/shell" = {
         enabled-extensions = with pkgs.gnomeExtensions; [
@@ -15,7 +16,7 @@ in {
       };
       
       "org/gnome/shell/extensions/blur-my-shell/panel" = {
-        blur = true;
+        blur = false;
         force-light-text = true;
         override-background = true;
         override-background-dynamically = false;

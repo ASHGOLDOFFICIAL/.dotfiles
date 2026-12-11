@@ -15,7 +15,6 @@ in {
         kid3
         obs-studio
         sigil
-        subtitleedit
         vlc
       ]);
     };

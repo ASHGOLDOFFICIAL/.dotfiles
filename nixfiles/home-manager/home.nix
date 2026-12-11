@@ -48,11 +48,13 @@
   programs = {
     git = {
       enable = true;
-      settings.user = {
-        core.compression = 0;
-        email = "104313094+ASHGOLDOFFICIAL@users.noreply.github.com";
-        http.postBuffer = 524288000;
-        name = "Andrey Shaat";
+      settings = {
+        core.editor = "nvim";
+        push.autoSetupRemote = true;
+        user = {
+          email = "104313094+ASHGOLDOFFICIAL@users.noreply.github.com";
+          name = "Andrey Shaat";
+        };
       };
     };
 
@@ -67,24 +69,24 @@
       };
     };
 
-#    neovim = {
-#      enable = true;
-#      defaultEditor = true;
-#      viAlias = true;
-#      vimAlias = true;
-#      withPython3 = false;
-#      withRuby = false;
-#      extraPackages = with pkgs; [
-#        clang-tools
-#        fd
-#        lua-language-server
-#        nil
-#        python314Packages.python-lsp-server
-#        ripgrep
-#        rust-analyzer
-#        vscode-langservers-extracted
-#      ];
-#    };
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+      viAlias = true;
+      vimAlias = true;
+      withPython3 = false;
+      withRuby = false;
+      extraPackages = with pkgs; [
+        clang-tools
+        fd
+        lua-language-server
+        nil
+        python314Packages.python-lsp-server
+        ripgrep
+        rust-analyzer
+        vscode-langservers-extracted
+      ];
+    };
 
     zsh = {
       enable = true;
@@ -114,6 +116,12 @@
 
   xdg = {
     enable = true;
+    configFile = {
+      "nvim" = {
+        source = ../../nvim/dot-config/nvim;
+        recursive = true;
+      };
+    };
     userDirs = {
       enable = true;
       createDirectories = true;

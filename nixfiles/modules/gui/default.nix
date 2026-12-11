@@ -25,19 +25,28 @@ in {
 
     environment = {
       systemPackages = with pkgs; ([
+        (callPackage ../../packages/ktalk.nix {})
         alacritty
         antimicrox
+        apostrophe
+        bottles
+        discord
+        filezilla
         keepassxc
-        libreoffice-fresh
+        kitty
+        libreoffice
         qbittorrent
         telegram-desktop
         thunderbird
+        vesktop
       ]);
     };
 
     fonts.packages = with pkgs; [
+      inter
       nerd-fonts.bigblue-terminal
       nerd-fonts.hack
+      nerd-fonts.jetbrains-mono
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       terminus_font

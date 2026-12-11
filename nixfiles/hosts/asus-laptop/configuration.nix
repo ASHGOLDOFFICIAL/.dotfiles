@@ -104,11 +104,13 @@
     };
   };
   virtualisation = {
-    docker.rootless = {
-      enable = true;
-      setSocketVariable = true;
-    };
     libvirtd.enable = true;
+    podman = {
+      enable = true;
+      defaultNetwork.settings.dns_enabled = true;
+      dockerSocket.enable = true;
+      dockerCompat = true;
+    };
     spiceUSBRedirection.enable = true;
   };
 }

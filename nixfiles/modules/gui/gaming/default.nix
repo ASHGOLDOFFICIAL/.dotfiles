@@ -12,6 +12,8 @@ in {
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
       boxflat
+      dwarf-fortress
+      mcaselector
       opentrack
       prismlauncher
     ];

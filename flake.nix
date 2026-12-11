@@ -10,6 +10,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -19,24 +24,20 @@
     ...
   }@inputs:
 
-  let 
+  let
     system = "x86_64-linux";
-    pkgs = import nixpkgs { inherit system; };
+    pkgs = import nixpkgs {
+      inherit system;
+      overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+    };
   in {
     nixosConfigurations = {
       aurum = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
           inputs.nix-flatpak.nixosModules.nix-flatpak
-          ./hosts/asus-laptop/configuration.nix
-        ];
-      };
-      
-      ferrum = nixpkgs.lib.nixosSystem {
-        inherit system;
-        modules = [
-          inputs.nix-flatpak.nixosModules.nix-flatpak
-          ./hosts/desktop/configuration.nix
+          { nixpkgs.overlays = [ inputs.nix-vscode-extensions.overlays.default ]; }
+          ./nixfiles/hosts/asus-laptop/configuration.nix
         ];
       };
     };
@@ -45,7 +46,7 @@
       ashgoldofficial = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [
-          ./home-manager/home.nix
+          ./nixfiles/home-manager/home.nix
         ];
       };
     };

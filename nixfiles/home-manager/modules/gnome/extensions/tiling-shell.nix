@@ -6,6 +6,8 @@ in {
   options.custom.gnome.extensions.tiling-shell.enable = lib.mkEnableOption "Tiling Shell extension";
 
   config = lib.mkIf cfg.enable {
+    home.packages = with pkgs.gnomeExtensions; [ tiling-shell ];
+    
     dconf.settings = let
       inherit (lib.gvariant) mkUint32;
     in {

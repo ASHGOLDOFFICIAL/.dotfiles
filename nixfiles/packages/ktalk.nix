@@ -6,15 +6,15 @@
 }:
 
 let
-  version = "3.6.0";
+  version = "3.8.0";
   pname = "ktalk";
 
   src = fetchurl {
     url = "https://st.ktalk.host/ktalk-app/linux/ktalk${version}x86_64.AppImage";
-    hash = "sha256-qSk1obVCLcNRnGGfeMO+H+frJkHu8EicQayZXaPMboY=";
+    hash = "sha256-0mJu1Jh8HWXsPVqQjUlEpAZTxTS8BDcm5ZCtUfhPNXA=";
   };
 
-  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+  appimageContents = appimageTools.extract { inherit pname version src; };
 in
   appimageTools.wrapType2 rec {
     inherit pname version src;

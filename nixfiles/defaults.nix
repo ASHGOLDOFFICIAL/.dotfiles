@@ -49,12 +49,34 @@
   security.rtkit.enable = lib.mkDefault true;
 
   services = {
+    flatpak.enable = true;
     fwupd.enable = lib.mkDefault true;
     pipewire = {
       enable = lib.mkDefault true;
       alsa.enable = lib.mkDefault true;
       alsa.support32Bit = lib.mkDefault true;
       pulse.enable = lib.mkDefault true;
+    };
+    zapret2 = {
+      enable = true;
+      profiles = {
+        default = {
+          hosts = {
+            autodetect.enable = true;
+            include = [
+              "cachix.org"
+              "nixos.org"
+            ];
+            exclude = [ "ru" ];
+          };
+          parameters = [
+            "--filter-tcp=443"
+            "--payload=tls_client_hello"
+            "--lua-desync=fake:blob=fake_default_tls:tcp_ts=-1000:repeats=1"
+            "--lua-desync=fakedsplit:pos=1,midsld:tcp_ts=-1000"
+          ];
+        };
+      };
     };
   };
 

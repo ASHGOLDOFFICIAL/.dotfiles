@@ -137,6 +137,9 @@ in {
         icon-theme = "kora";
         show-battery-percentage = true;
       };
+      "org/gnome/desktop/sound" = {
+        allow-volume-above-100-percent = true;
+      };
       "org/gnome/desktop/wm/preferences" = {
         button-layout = "appmenu:minimize,close";
         num-workspaces = mkInt32 6;
